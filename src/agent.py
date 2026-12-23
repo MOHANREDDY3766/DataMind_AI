@@ -77,8 +77,10 @@ def run_agent(df, question, demo=False, api_key=None):
     results = []
 
     for step in steps:
-
         tool = step["tool"]
+        args = step.get("arguments", step)
+        if not isinstance(args, dict):
+            args = step
 
         try:
 
