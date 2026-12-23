@@ -77,6 +77,9 @@ def run_agent(df, question, demo=False, api_key=None):
     results = []
 
     for step in steps:
+        nested_args = step.get('arguments', {})
+        if isinstance(nested_args, dict):
+            step = {**step, **{k: v for k, v in nested_args.items() if k in ('features', 'group_by', 'metric')}}
         tool = step["tool"]
         args = step.get("arguments", step)
         if not isinstance(args, dict):
